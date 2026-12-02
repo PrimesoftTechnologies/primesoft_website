@@ -102,8 +102,8 @@ const SiteFooter = () => {
                 <LocationIcon />
               </span>
               <span className="max-w-xs leading-6">
-                Survey Plaza, 1st Floor, Sam Nujoma Rd 35091 Mwenge, Dar es
-                Salaam
+                Behind PSSF Tower, 30 Sembuli Street, Dar es Salaam,
+                Tanzania
               </span>
             </div>
           </div>

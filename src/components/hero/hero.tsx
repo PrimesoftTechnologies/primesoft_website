@@ -19,7 +19,7 @@ const Hero = () => {
           <Notify className="w-fit border-primary-900 bg-primary-500/20 max-sm:hidden">
             <LocationIcon className="text-primary-500 size-5" />
             <div className="text-sm">
-              Survey Plaza, 1st Floor, Sam Nujoma Rd 35091 Mwenge, Dar es Salaam
+              Behind PSSF Tower, 30 Sembuli Street, Dar es Salaam, Tanzania
             </div>
           </Notify>
         </section>
