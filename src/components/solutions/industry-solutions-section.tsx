@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Notify from "@/components/notify";
@@ -143,6 +144,16 @@ const IndustrySolutionsSection = () => {
                       </li>
                     ))}
                   </ul>
+
+                  {active.link ? (
+                    <Link
+                      href={active.link.href}
+                      className="mt-7 inline-flex w-fit items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/25 transition-all duration-200 hover:gap-3 hover:bg-primary-700"
+                    >
+                      {active.link.label}
+                      <ArrowIcon />
+                    </Link>
+                  ) : null}
 
                   <div className="mt-auto pt-8">
                     <div className="border-t border-slate-100 pt-6 text-xs font-semibold tracking-wide text-slate-400 uppercase">

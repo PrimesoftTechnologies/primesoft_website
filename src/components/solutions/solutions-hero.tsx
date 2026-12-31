@@ -70,6 +70,22 @@ const SolutionsHero = () => {
                 Explore Our Clients
               </a>
             </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.45 }}
+              className="mt-8 flex justify-center lg:justify-start"
+            >
+              <Link
+                href="/solutions/transport-management-system"
+                className="group inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 py-2 pr-4 pl-2 text-left text-sm backdrop-blur-sm transition hover:border-secondary-400/60"
+              >
+                <span className="rounded-xl bg-secondary-500/20 px-2.5 py-1 text-xs font-bold text-secondary-300">Featured</span>
+                <span className="text-slate-200">Odoo Transport Management System for logistics</span>
+                <RightIcon className="size-4 shrink-0 text-secondary-300 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </motion.div>
           </div>
 
           <motion.div
