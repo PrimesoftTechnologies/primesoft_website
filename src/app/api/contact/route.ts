@@ -14,6 +14,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const SERVICE_LABELS: Record<string, string> = {
   "odoo-implementation": "Odoo Implementation",
+  "transport-management": "Odoo Transport Management System",
   "call-center": "Call Center Solutions",
   "custom-software": "Custom Software Development",
   "ai-automation": "AI & Automation",
