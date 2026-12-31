@@ -1,12 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { RightIcon } from "@/components/icons";
 
 const whatsappMessage = "Hello PrimeSoft, I'd like to discuss Odoo ERP for my business.";
 
-const actions = [
+export type CtaAction = {
+  title: string;
+  description: string;
+  href: string;
+  external: boolean;
+  icon: ReactNode;
+};
+
+const defaultActions: readonly CtaAction[] = [
   {
     title: "Request an Odoo demo",
     description: "A guided walkthrough of the apps that matter to your operations.",
@@ -37,9 +46,23 @@ const actions = [
   },
 ] as const;
 
-const SolutionsCtaSection = () => {
+type SolutionsCtaSectionProps = {
+  title?: string;
+  highlight?: string;
+  description?: string;
+  actions?: readonly CtaAction[];
+  id?: string;
+};
+
+const SolutionsCtaSection = ({
+  title = "Ready to See Odoo",
+  highlight = "Working for Your Business?",
+  description = "Tell us how your operations run today. Our certified consultants will show you Odoo configured around your workflows and outline an implementation plan that fits your scale.",
+  actions = defaultActions,
+  id,
+}: SolutionsCtaSectionProps) => {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#182540_0%,#1c2943_42%,#1a2740_100%)] px-4 py-20 text-white sm:px-6 lg:px-8 lg:py-28">
+    <section id={id} className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(180deg,#182540_0%,#1c2943_42%,#1a2740_100%)] px-4 py-20 text-white sm:px-6 lg:px-8 lg:py-28">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_105%,rgba(255,115,0,0.14),transparent_30%),radial-gradient(circle_at_12%_20%,rgba(255,125,64,0.08),transparent_24%),radial-gradient(circle_at_82%_18%,rgba(64,124,255,0.1),transparent_22%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-size-[78px_64px]" />
@@ -59,16 +82,12 @@ const SolutionsCtaSection = () => {
           className="mx-auto max-w-3xl text-center"
         >
           <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl">
-            Ready to See Odoo{" "}
+            {title}{" "}
             <span className="bg-linear-to-r from-secondary to-secondary-500 bg-clip-text text-transparent">
-              Working for Your Business?
+              {highlight}
             </span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg">
-            Tell us how your operations run today. Our certified consultants
-            will show you Odoo configured around your workflows and outline an
-            implementation plan that fits your scale.
-          </p>
+          <p className="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg">{description}</p>
         </motion.div>
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -128,7 +147,7 @@ const SolutionsCtaSection = () => {
   );
 };
 
-function MonitorIcon() {
+export function MonitorIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
       <rect x="3" y="4" width="18" height="12" rx="2" />
@@ -138,7 +157,7 @@ function MonitorIcon() {
   );
 }
 
-function ChatIcon() {
+export function ChatIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
       <path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z" />
@@ -147,7 +166,7 @@ function ChatIcon() {
   );
 }
 
-function PhoneIcon() {
+export function PhoneIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
       <path d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 6.1 6.1l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" />
@@ -155,7 +174,7 @@ function PhoneIcon() {
   );
 }
 
-function MailIcon() {
+export function MailIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
       <rect x="3" y="5" width="18" height="14" rx="2" />
