@@ -7,6 +7,7 @@ import { Navigation } from "./navigation";
 import SiteFooter from "@/components/site-footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://primesoft.co.tz"),
   title: "PrimeSoft Technologies",
   description: "PrimeSoft Technologies is a leading software development company specializing in innovative solutions for businesses worldwide. With a team of skilled professionals, we deliver cutting-edge software products and services that drive growth and success for our clients.",
   icons: {
