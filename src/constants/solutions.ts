@@ -97,6 +97,8 @@ export type Industry = {
   visualCaption?: string;
   capabilities: string[];
   clients: ClientLogo[];
+  /** Optional dedicated solution page for this industry. */
+  link?: { href: string; label: string };
 };
 
 export const industries: Industry[] = [
@@ -114,6 +116,10 @@ export const industries: Industry[] = [
       "Customer contracts and CRM",
     ],
     clients: [c.eramcoLogistics, c.sasLogistics, c.mowara],
+    link: {
+      href: "/solutions/transport-management-system",
+      label: "Explore our Transport Management System",
+    },
   },
   {
     id: "mining",

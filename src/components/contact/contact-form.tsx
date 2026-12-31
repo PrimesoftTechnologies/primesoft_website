@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { RightIcon } from "@/components/icons";
 
@@ -14,6 +14,16 @@ const ContactForm = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const serviceRef = useRef<HTMLSelectElement>(null);
+
+  // Preselect the service when linked as /contact?service=<value>, e.g. from a solution page CTA.
+  useEffect(() => {
+    const select = serviceRef.current;
+    const requested = new URLSearchParams(window.location.search).get("service");
+    if (select && requested && Array.from(select.options).some((o) => o.value === requested && !o.disabled)) {
+      select.value = requested;
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -165,6 +175,7 @@ const ContactForm = () => {
               <label className={labelClassName}>Service Needed</label>
               <select
                 name="service"
+                ref={serviceRef}
                 required
                 defaultValue=""
                 className={`${inputClassName} cursor-pointer`}
@@ -174,6 +185,9 @@ const ContactForm = () => {
                 </option>
                 <option value="odoo-implementation">
                   Odoo Implementation
+                </option>
+                <option value="transport-management">
+                  Odoo Transport Management System
                 </option>
                 <option value="call-center">Call Center Solutions</option>
                 <option value="custom-software">
