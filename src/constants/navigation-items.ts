@@ -26,11 +26,19 @@ export const navigationItems = [
   {
     path: "/solutions",
     label: "Solutions",
+    dropdown: [
+      { label: "Odoo ERP Solutions", href: "/solutions", icon: "erp" },
+      { label: "Transport Management System", href: "/solutions/transport-management-system", icon: "truck" },
+    ],
   },
 
   {
     path: "/why-us",
     label: "Why Us",
+  },
+  {
+    path: "/blog",
+    label: "Insights",
   },
   {
     path: "/contact",
